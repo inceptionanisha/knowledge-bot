@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "skills": {
+    "agentforce-architecture-analyze": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-architecture-analyze/SKILL.md",
+      "computedHash": "a1884a7587a0d86599551b802835fae73ca577f0c61bc38226a96988cf85418a"
+    },
+    "agentforce-bot-upgrade": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-bot-upgrade/SKILL.md",
+      "computedHash": "5bbf01942f421a3296385635c05c268805f1a12fbb8ae5cc641296ccd52a0f70"
+    },
+    "agentforce-d360-analyze": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-d360-analyze/SKILL.md",
+      "computedHash": "0102160315427643c121f4539582ab9f20c126110a37963309af2efd7521b45e"
+    },
+    "agentforce-hyperclassifier-configure": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-hyperclassifier-configure/SKILL.md",
+      "computedHash": "afccb026336f0467a1a1eed3c083c781109e78e472c08e0a613d58b6fa30848e"
+    },
+    "agentforce-observe": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-observe/SKILL.md",
+      "computedHash": "da31f125c0f68c324b41b41ceb4a1f97796bc291e64ee5c023da34d9133df7f6"
+    },
+    "agentforce-persona-generate": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/agentforce-persona-generate/SKILL.md",
+      "computedHash": "cc13ad3a63eee9cb0a428cdc8b9e238dd6b8d70cbc1b8598fa882f9eed3be428"
+    },
+    "automation-flow-generate": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/automation-flow-generate/SKILL.md",
+      "computedHash": "66e4a2c928491183e70685148970982a7d5c1b79323a45ffcd655acebdffd9f4"
+    },
+    "automation-sandbox-post-copy-configure": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/automation-sandbox-post-copy-configure/SKILL.md",
+      "computedHash": "f4571b9e92dc644136b6fc13e10f3d37192c2348c1613ceaf97189c5aed139ac"
+    },
+    "commerce-b2b-open-code-components-integrate": {
+      "source": "forcedotcom/sf-skills",
+      "sourceType": "github",
+      "skillPath": "skills/commerce-b2b-open-code-components-integrate/SKILL.md",
+      "computedHash": "586f4ccd34f76966f0b50cb41f7074377189b1dfcad38f1785b15eba4f0f6f47"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "data360": {
+      "type": "http",
+      "url": "https://api.salesforce.com/platform/mcp/v1/data/data360"
+    }
+  }
+}

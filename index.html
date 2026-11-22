@@ -4,547 +4,384 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Learn Hub - Knowledge Articles for Ages 10-15</title>
+<meta name="description" content="Easy-to-read knowledge articles on science, maths, English, history and geography for ages 10 to 15.">
 <style>
-  :root {
-    --primary: #2f5fd0;
-    --primary-dark: #1f3f8f;
-    --accent: #ff9f1c;
-    --bg: #f4f7ff;
-    --card: #ffffff;
-    --text: #1d2433;
-    --muted: #5b6478;
-    --border: #dfe5f3;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #fff;
-    padding: 20px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  header h1 { margin: 0; font-size: 1.6rem; }
-  header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
-  #search {
-    padding: 10px 14px;
-    border-radius: 24px;
-    border: none;
-    width: min(320px, 100%);
-    font-size: 1rem;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    min-height: calc(100vh - 100px);
-  }
-  nav {
-    background: var(--card);
-    border-right: 1px solid var(--border);
-    padding: 16px;
-  }
-  nav h2 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    margin: 18px 0 8px;
-  }
-  nav h2:first-child { margin-top: 0; }
-  nav button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    padding: 8px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: var(--text);
-  }
-  nav button:hover { background: var(--bg); }
-  nav button.active { background: var(--primary); color: #fff; }
-  main { padding: 24px; max-width: 860px; width: 100%; }
-  .home-intro {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 20px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
-  }
-  .subject-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .subject-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
-  .subject-card .emoji { font-size: 2rem; }
-  .subject-card h3 { margin: 8px 0 4px; }
-  .subject-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-  .article {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px;
-  }
-  .crumb { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
-  .crumb a { color: var(--primary); cursor: pointer; text-decoration: underline; }
-  .article h1 { margin: 0 0 8px; color: var(--primary-dark); font-size: 1.7rem; }
-  .article h2 { margin: 24px 0 8px; font-size: 1.2rem; color: var(--primary); }
-  .article ul, .article ol { padding-left: 22px; }
-  .article li { margin-bottom: 6px; }
-  .did-you-know {
-    background: #fff4e0;
-    border-left: 5px solid var(--accent);
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-top: 20px;
-  }
-  .formula {
-    background: var(--bg);
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-family: "Courier New", monospace;
-    margin: 10px 0;
-    overflow-x: auto;
-  }
-  .result-list .result {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-  .result:hover { border-color: var(--primary); }
-  .result strong { color: var(--primary-dark); }
-  .empty { color: var(--muted); }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.85rem;
-    padding: 16px;
-  }
-  @media (max-width: 720px) {
-    .layout { grid-template-columns: 1fr; }
-    nav { border-right: none; border-bottom: 1px solid var(--border); }
-  }
+  :root { --primary:#2f5fd0; --primary-dark:#1f3f8f; --accent:#ff9f1c; --bg:#f4f7ff; --card:#fff; --text:#1d2433; --muted:#5b6478; --border:#dfe5f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .site-header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  .site-header h1 { margin:0; font-size:1.6rem; }
+  .site-header p { margin:4px 0 0; opacity:.9; }
+  #search { padding:10px 14px; border-radius:24px; border:none; width:min(320px,100%); font-size:1rem; }
+  .layout { display:grid; grid-template-columns:240px 1fr; min-height:calc(100vh - 100px); }
+  .site-nav { background:var(--card); border-right:1px solid var(--border); padding:16px; }
+  .site-nav h2 { font-size:.85rem; text-transform:uppercase; color:var(--muted); letter-spacing:.05em; margin:18px 0 8px; }
+  .site-nav h2:first-child { margin-top:0; }
+  .site-nav ul { list-style:none; padding:0; margin:0; }
+  .site-nav a { display:block; padding:8px 10px; border-radius:8px; color:var(--text); text-decoration:none; font-size:.95rem; }
+  .site-nav a:hover { background:var(--bg); }
+  .content { padding:24px; max-width:860px; width:100%; }
+  .intro { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:20px; }
+  .intro h2 { margin-top:0; }
+  article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; margin-bottom:24px; }
+  article h2 { margin:0 0 4px; color:var(--primary-dark); font-size:1.6rem; }
+  .subject { margin:0 0 12px; color:var(--muted); font-size:.9rem; text-transform:uppercase; letter-spacing:.05em; }
+  article section h3 { margin:24px 0 8px; font-size:1.2rem; color:var(--primary); }
+  article ul { padding-left:22px; }
+  article li { margin-bottom:6px; }
+  pre.formula { background:var(--bg); border-radius:8px; padding:10px 14px; overflow-x:auto; font-size:.95rem; }
+  aside.did-you-know { background:#fff4e0; border-left:5px solid var(--accent); border-radius:8px; padding:12px 16px; margin-top:20px; }
+  .site-footer { text-align:center; color:var(--muted); font-size:.85rem; padding:16px; }
+  [hidden] { display:none !important; }
+  @media (max-width:720px) { .layout { grid-template-columns:1fr; } .site-nav { border-right:none; border-bottom:1px solid var(--border); } }
 </style>
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div>
     <h1>Learn Hub</h1>
     <p>Easy-to-read knowledge articles for ages 10 to 15</p>
   </div>
-  <input type="search" id="search" placeholder="Search articles..." aria-label="Search articles">
+  <label for="search" class="visually-hidden">Search articles</label>
+  <input type="search" id="search" placeholder="Search articles...">
 </header>
 
 <div class="layout">
-  <nav id="nav"></nav>
-  <main id="main"></main>
+  <nav class="site-nav" aria-label="Articles">
+      <h2>Science</h2>
+      <ul>
+        <li><a href="#water-cycle">The Water Cycle</a></li>
+        <li><a href="#photosynthesis">Photosynthesis: How Plants Make Food</a></li>
+        <li><a href="#newtons-laws">Newton's Three Laws of Motion</a></li>
+      </ul>
+      <h2>Mathematics</h2>
+      <ul>
+        <li><a href="#fractions-decimals-percentages">Fractions, Decimals and Percentages</a></li>
+        <li><a href="#ratios">Understanding Ratios</a></li>
+        <li><a href="#area-perimeter">Area and Perimeter</a></li>
+      </ul>
+      <h2>English</h2>
+      <ul>
+        <li><a href="#parts-of-speech">The Eight Parts of Speech</a></li>
+        <li><a href="#writing-a-paragraph">Writing a Strong Paragraph</a></li>
+      </ul>
+      <h2>History</h2>
+      <ul>
+        <li><a href="#ancient-egypt">Ancient Egypt</a></li>
+        <li><a href="#industrial-revolution">The Industrial Revolution</a></li>
+      </ul>
+      <h2>Geography</h2>
+      <ul>
+        <li><a href="#continents-oceans">Continents and Oceans</a></li>
+        <li><a href="#earthquakes-plates">Earthquakes and Tectonic Plates</a></li>
+      </ul>
+  </nav>
+
+  <main class="content" id="content">
+    <section class="intro" aria-labelledby="welcome">
+      <h2 id="welcome">Welcome to Learn Hub</h2>
+      <p>Choose a topic from the menu or use the search box. Each article explains a big idea in simple steps, with examples and a fun fact.</p>
+    </section>
+
+    <article id="water-cycle" data-search="The Water Cycle How water moves around our planet again and again. Science">
+      <h2>The Water Cycle</h2>
+      <p class="subject">Science</p>
+      <p>How water moves around our planet again and again.</p>
+      <section>
+        <h3>What is the water cycle?</h3>
+        <p>The water cycle is the continuous movement of water between the Earth's surface, the air, and underground. Water does not get used up. The same water has been cycling for billions of years.</p>
+      </section>
+      <section>
+        <h3>The four main stages</h3>
+        <ul>
+          <li>Evaporation: The Sun heats water in oceans, lakes and rivers, turning it into water vapour that rises into the air.</li>
+          <li>Condensation: As the vapour rises and cools, it turns back into tiny droplets that form clouds.</li>
+          <li>Precipitation: When droplets join together and become heavy, they fall as rain, snow, sleet or hail.</li>
+          <li>Collection: Water gathers in oceans, lakes, rivers and underground, and the cycle begins again.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Plants help too</h3>
+        <p>Plants release water vapour from their leaves through a process called transpiration. This adds moisture to the air.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Most of the water on Earth is in the oceans, and only a tiny fraction is fresh water we can drink.</aside>
+    </article>
+
+    <article id="photosynthesis" data-search="Photosynthesis: How Plants Make Food How plants use sunlight to make their own food. Science">
+      <h2>Photosynthesis: How Plants Make Food</h2>
+      <p class="subject">Science</p>
+      <p>How plants use sunlight to make their own food.</p>
+      <section>
+        <h3>The big idea</h3>
+        <p>Plants are like tiny food factories. They use sunlight, water and carbon dioxide to make glucose, a type of sugar they use for energy, and they release oxygen as a by-product.</p>
+      </section>
+      <section>
+        <h3>Where it happens</h3>
+        <p>Photosynthesis takes place mainly in the leaves, inside structures called chloroplasts. Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight.</p>
+      </section>
+      <section>
+        <h3>The overall equation</h3>
+        <pre class="formula"><code>6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂</code></pre>
+      </section>
+      <section>
+        <h3>Why it matters</h3>
+        <p>Almost all life on Earth depends on photosynthesis. It provides the oxygen we breathe and the food that starts most food chains.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Without photosynthesis, Earth would not have the oxygen-rich atmosphere that humans and animals need.</aside>
+    </article>
+
+    <article id="newtons-laws" data-search="Newton's Three Laws of Motion Three simple rules that explain how things move. Science">
+      <h2>Newton's Three Laws of Motion</h2>
+      <p class="subject">Science</p>
+      <p>Three simple rules that explain how things move.</p>
+      <section>
+        <h3>First law: inertia</h3>
+        <p>An object stays still, or keeps moving at the same speed in a straight line, unless a force acts on it. This tendency to resist change is called inertia.</p>
+      </section>
+      <section>
+        <h3>Second law: force and acceleration</h3>
+        <p>The bigger the force on an object, the more it accelerates. The heavier the object, the less it accelerates for the same force.</p>
+      </section>
+      <section>
+        <h3>Third law: action and reaction</h3>
+        <p>For every action there is an equal and opposite reaction. When you push against a wall, the wall pushes back on you with the same force.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Rockets work because of the third law. They push gas downwards, and the gas pushes the rocket upwards.</aside>
+    </article>
+
+    <article id="fractions-decimals-percentages" data-search="Fractions, Decimals and Percentages Three ways of writing the same part of a whole. Mathematics">
+      <h2>Fractions, Decimals and Percentages</h2>
+      <p class="subject">Mathematics</p>
+      <p>Three ways of writing the same part of a whole.</p>
+      <section>
+        <h3>They are all connected</h3>
+        <p>A fraction, a decimal and a percentage can all describe the same amount. For example, one half, 0.5 and 50% are equal.</p>
+      </section>
+      <section>
+        <h3>Converting between them</h3>
+        <ul>
+          <li>Fraction to decimal: divide the top number by the bottom number. For example, 3 ÷ 4 = 0.75.</li>
+          <li>Decimal to percentage: multiply by 100. For example, 0.75 × 100 = 75%.</li>
+          <li>Percentage to fraction: write it over 100 and simplify. For example, 75% = 75/100 = 3/4.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Example</h3>
+        <p>A class has 20 students and 15 of them like football. The fraction is 15/20, which simplifies to 3/4. As a percentage, that is 75%.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> The word 'percent' comes from the Latin 'per centum', which means 'out of one hundred'.</aside>
+    </article>
+
+    <article id="ratios" data-search="Understanding Ratios How to compare two or more quantities. Mathematics">
+      <h2>Understanding Ratios</h2>
+      <p class="subject">Mathematics</p>
+      <p>How to compare two or more quantities.</p>
+      <section>
+        <h3>What is a ratio?</h3>
+        <p>A ratio compares quantities. If a recipe uses 2 cups of flour and 1 cup of sugar, the ratio of flour to sugar is 2:1.</p>
+      </section>
+      <section>
+        <h3>Simplifying ratios</h3>
+        <p>Just like fractions, ratios can be simplified. The ratio 10:15 can be divided by 5 to give 2:3.</p>
+      </section>
+      <section>
+        <h3>Using ratios to share</h3>
+        <p>To share 30 sweets in the ratio 2:3, add the parts (2 + 3 = 5). Each part is 30 ÷ 5 = 6. So one person gets 12 sweets and the other gets 18.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Maps use ratios called scales. A scale of 1:50,000 means 1 cm on the map is 50,000 cm (500 m) in real life.</aside>
+    </article>
+
+    <article id="area-perimeter" data-search="Area and Perimeter Measuring the edges and the space inside shapes. Mathematics">
+      <h2>Area and Perimeter</h2>
+      <p class="subject">Mathematics</p>
+      <p>Measuring the edges and the space inside shapes.</p>
+      <section>
+        <h3>Perimeter</h3>
+        <p>Perimeter is the total distance around the outside of a shape. For a rectangle, add all four sides together, or use the formula below.</p>
+        <pre class="formula"><code>Perimeter of a rectangle = 2 × (length + width)</code></pre>
+      </section>
+      <section>
+        <h3>Area</h3>
+        <p>Area is the amount of space inside a shape, measured in square units such as cm² or m².</p>
+        <pre class="formula"><code>Area of a rectangle = length × width</code></pre>
+      </section>
+      <section>
+        <h3>Example</h3>
+        <p>A rectangle is 6 cm long and 4 cm wide. Its perimeter is 2 × (6 + 4) = 20 cm, and its area is 6 × 4 = 24 cm².</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Two shapes can have the same area but very different perimeters. A 4 × 4 square and a 2 × 8 rectangle both have an area of 16.</aside>
+    </article>
+
+    <article id="parts-of-speech" data-search="The Eight Parts of Speech The building blocks of every sentence. English">
+      <h2>The Eight Parts of Speech</h2>
+      <p class="subject">English</p>
+      <p>The building blocks of every sentence.</p>
+      <section>
+        <h3>The eight parts</h3>
+        <ul>
+          <li>Noun: names a person, place, thing or idea (dog, London, happiness).</li>
+          <li>Pronoun: replaces a noun (he, they, it).</li>
+          <li>Verb: shows an action or a state (run, is, think).</li>
+          <li>Adjective: describes a noun (bright, tall, friendly).</li>
+          <li>Adverb: describes a verb, adjective or another adverb (quickly, very, often).</li>
+          <li>Preposition: shows position or relationship (under, between, across).</li>
+          <li>Conjunction: joins words or clauses (and, but, because).</li>
+          <li>Interjection: shows strong feeling (wow, ouch, hooray).</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Try it</h3>
+        <p>In the sentence 'The quick dog ran happily across the park,' 'quick' is an adjective, 'dog' is a noun, 'ran' is a verb, 'happily' is an adverb and 'across' is a preposition.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Some words can be more than one part of speech. 'Light' can be a noun, a verb or an adjective depending on how it is used.</aside>
+    </article>
+
+    <article id="writing-a-paragraph" data-search="Writing a Strong Paragraph How to build a clear paragraph with a point and evidence. English">
+      <h2>Writing a Strong Paragraph</h2>
+      <p class="subject">English</p>
+      <p>How to build a clear paragraph with a point and evidence.</p>
+      <section>
+        <h3>The basic structure</h3>
+        <ul>
+          <li>Topic sentence: states the main idea of the paragraph.</li>
+          <li>Supporting sentences: give details, examples or evidence.</li>
+          <li>Concluding sentence: wraps up the point and links to the next paragraph.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Example</h3>
+        <p>Topic: Reading every day is valuable. Support: Reading builds vocabulary and helps you understand new words in context. Conclusion: That is why even ten minutes of reading each day can make a big difference.</p>
+      </section>
+      <section>
+        <h3>Tips</h3>
+        <ul>
+          <li>Keep one main idea in each paragraph.</li>
+          <li>Vary your sentence length to keep the reader interested.</li>
+          <li>Read your work aloud to check it sounds natural.</li>
+        </ul>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Professional writers often rewrite a paragraph many times before they are happy with it.</aside>
+    </article>
+
+    <article id="ancient-egypt" data-search="Ancient Egypt A civilisation built along the River Nile. History">
+      <h2>Ancient Egypt</h2>
+      <p class="subject">History</p>
+      <p>A civilisation built along the River Nile.</p>
+      <section>
+        <h3>Life along the Nile</h3>
+        <p>Ancient Egypt grew up along the River Nile in North Africa, around 5,000 years ago. The river's yearly floods left rich soil that helped farmers grow crops such as wheat and barley.</p>
+      </section>
+      <section>
+        <h3>Pharaohs and society</h3>
+        <p>Egypt was ruled by kings called pharaohs, who were seen as links between the people and the gods. Scribes, farmers, builders and craftspeople all played important roles.</p>
+      </section>
+      <section>
+        <h3>Pyramids and tombs</h3>
+        <p>Pharaohs were buried in tombs and pyramids filled with goods for the afterlife. The Great Pyramid of Giza was built as a tomb for the pharaoh Khufu.</p>
+      </section>
+      <section>
+        <h3>Writing</h3>
+        <p>Egyptians used hieroglyphs, a writing system made of pictures and symbols. The Rosetta Stone helped scholars decode them in the 1800s.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> The Great Pyramid of Giza was the tallest human-made structure in the world for more than 3,800 years.</aside>
+    </article>
+
+    <article id="industrial-revolution" data-search="The Industrial Revolution How machines changed the way people lived and worked. History">
+      <h2>The Industrial Revolution</h2>
+      <p class="subject">History</p>
+      <p>How machines changed the way people lived and worked.</p>
+      <section>
+        <h3>What happened?</h3>
+        <p>Starting in Britain in the late 1700s, the Industrial Revolution saw people move from farm work to factory work. New machines, such as the steam engine and spinning machines, made goods faster and cheaper.</p>
+      </section>
+      <section>
+        <h3>Big changes</h3>
+        <ul>
+          <li>Factories grew in towns and cities, and many people moved there to find work.</li>
+          <li>Railways and steamships made travel and trade much faster.</li>
+          <li>Living and working conditions were often harsh, which led to campaigns for better laws.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Why it still matters</h3>
+        <p>Many of the technologies and city patterns we know today began during this period.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Early steam engines were used to pump water out of coal mines, which allowed mining to go deeper.</aside>
+    </article>
+
+    <article id="continents-oceans" data-search="Continents and Oceans The seven continents and five oceans of our world. Geography">
+      <h2>Continents and Oceans</h2>
+      <p class="subject">Geography</p>
+      <p>The seven continents and five oceans of our world.</p>
+      <section>
+        <h3>The seven continents</h3>
+        <ul>
+          <li>Africa</li>
+          <li>Antarctica</li>
+          <li>Asia</li>
+          <li>Australia (Oceania)</li>
+          <li>Europe</li>
+          <li>North America</li>
+          <li>South America</li>
+        </ul>
+      </section>
+      <section>
+        <h3>The five oceans</h3>
+        <ul>
+          <li>Pacific: the largest and deepest ocean.</li>
+          <li>Atlantic: separates the Americas from Europe and Africa.</li>
+          <li>Indian: mostly south of Asia.</li>
+          <li>Southern: surrounds Antarctica.</li>
+          <li>Arctic: the smallest ocean, around the North Pole.</li>
+        </ul>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Asia is the largest continent, and the Pacific Ocean is larger than all of Earth's land combined.</aside>
+    </article>
+
+    <article id="earthquakes-plates" data-search="Earthquakes and Tectonic Plates Why the ground sometimes shakes. Geography">
+      <h2>Earthquakes and Tectonic Plates</h2>
+      <p class="subject">Geography</p>
+      <p>Why the ground sometimes shakes.</p>
+      <section>
+        <h3>The Earth's outer layer</h3>
+        <p>Earth's outer layer, the lithosphere, is broken into large pieces called tectonic plates. These plates float on hotter, softer rock beneath them and move very slowly, a few centimetres each year.</p>
+      </section>
+      <section>
+        <h3>What causes earthquakes?</h3>
+        <p>Earthquakes happen when plates push, pull or slide past each other and the rock suddenly releases stored energy. This energy travels through the ground as seismic waves.</p>
+      </section>
+      <section>
+        <h3>Where they happen</h3>
+        <p>Most earthquakes occur along plate boundaries, such as the Pacific Ring of Fire, an area around the Pacific Ocean known for frequent quakes and volcanoes.</p>
+      </section>
+      <aside class="did-you-know"><strong>Did you know?</strong> Scientists use seismometers to measure earthquakes, and they can detect shaking from far away across the world.</aside>
+    </article>
+
+    <p id="no-results" hidden>No articles found. Try a different word.</p>
+  </main>
 </div>
 
-<footer>Learn Hub &middot; Keep exploring and keep asking questions!</footer>
+<footer class="site-footer">
+  <p>Learn Hub &middot; Keep exploring and keep asking questions!</p>
+</footer>
 
 <script>
-const subjects = [
-  {
-    id: "science", name: "Science", emoji: "🔬",
-    description: "How the natural world works, from plants to physics.",
-    articles: [
-      {
-        id: "water-cycle", title: "The Water Cycle",
-        summary: "How water moves around our planet again and again.",
-        sections: [
-          { heading: "What is the water cycle?", body: [
-            "The water cycle is the continuous movement of water between the Earth's surface, the air, and underground. Water does not get used up. The same water has been cycling for billions of years."
-          ]},
-          { heading: "The four main stages", list: [
-            "Evaporation: The Sun heats water in oceans, lakes and rivers, turning it into water vapour that rises into the air.",
-            "Condensation: As the vapour rises and cools, it turns back into tiny droplets that form clouds.",
-            "Precipitation: When droplets join together and become heavy, they fall as rain, snow, sleet or hail.",
-            "Collection: Water gathers in oceans, lakes, rivers and underground, and the cycle begins again."
-          ]},
-          { heading: "Plants help too", body: [
-            "Plants release water vapour from their leaves through a process called transpiration. This adds moisture to the air."
-          ]}
-        ],
-        didYouKnow: "Most of the water on Earth is in the oceans, and only a tiny fraction is fresh water we can drink."
-      },
-      {
-        id: "photosynthesis", title: "Photosynthesis: How Plants Make Food",
-        summary: "How plants use sunlight to make their own food.",
-        sections: [
-          { heading: "The big idea", body: [
-            "Plants are like tiny food factories. They use sunlight, water and carbon dioxide to make glucose, a type of sugar they use for energy, and they release oxygen as a by-product."
-          ]},
-          { heading: "Where it happens", body: [
-            "Photosynthesis takes place mainly in the leaves, inside structures called chloroplasts. Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight."
-          ]},
-          { heading: "The overall equation", formula: "6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂" },
-          { heading: "Why it matters", body: [
-            "Almost all life on Earth depends on photosynthesis. It provides the oxygen we breathe and the food that starts most food chains."
-          ]}
-        ],
-        didYouKnow: "Without photosynthesis, Earth would not have the oxygen-rich atmosphere that humans and animals need."
-      },
-      {
-        id: "newtons-laws", title: "Newton's Three Laws of Motion",
-        summary: "Three simple rules that explain how things move.",
-        sections: [
-          { heading: "First law: inertia", body: [
-            "An object stays still, or keeps moving at the same speed in a straight line, unless a force acts on it. This tendency to resist change is called inertia."
-          ]},
-          { heading: "Second law: force and acceleration", body: [
-            "The bigger the force on an object, the more it accelerates. The heavier the object, the less it accelerates for the same force."
-          ]},
-          { heading: "Third law: action and reaction", body: [
-            "For every action there is an equal and opposite reaction. When you push against a wall, the wall pushes back on you with the same force."
-          ]}
-        ],
-        didYouKnow: "Rockets work because of the third law. They push gas downwards, and the gas pushes the rocket upwards."
-      }
-    ]
-  },
-  {
-    id: "maths", name: "Mathematics", emoji: "➗",
-    description: "Numbers, shapes and problem solving made simple.",
-    articles: [
-      {
-        id: "fractions-decimals-percentages", title: "Fractions, Decimals and Percentages",
-        summary: "Three ways of writing the same part of a whole.",
-        sections: [
-          { heading: "They are all connected", body: [
-            "A fraction, a decimal and a percentage can all describe the same amount. For example, one half, 0.5 and 50% are equal."
-          ]},
-          { heading: "Converting between them", list: [
-            "Fraction to decimal: divide the top number by the bottom number. For example, 3 ÷ 4 = 0.75.",
-            "Decimal to percentage: multiply by 100. For example, 0.75 × 100 = 75%.",
-            "Percentage to fraction: write it over 100 and simplify. For example, 75% = 75/100 = 3/4."
-          ]},
-          { heading: "Example", body: [
-            "A class has 20 students and 15 of them like football. The fraction is 15/20, which simplifies to 3/4. As a percentage, that is 75%."
-          ]}
-        ],
-        didYouKnow: "The word 'percent' comes from the Latin 'per centum', which means 'out of one hundred'."
-      },
-      {
-        id: "ratios", title: "Understanding Ratios",
-        summary: "How to compare two or more quantities.",
-        sections: [
-          { heading: "What is a ratio?", body: [
-            "A ratio compares quantities. If a recipe uses 2 cups of flour and 1 cup of sugar, the ratio of flour to sugar is 2:1."
-          ]},
-          { heading: "Simplifying ratios", body: [
-            "Just like fractions, ratios can be simplified. The ratio 10:15 can be divided by 5 to give 2:3."
-          ]},
-          { heading: "Using ratios to share", body: [
-            "To share 30 sweets in the ratio 2:3, add the parts (2 + 3 = 5). Each part is 30 ÷ 5 = 6. So one person gets 12 sweets and the other gets 18."
-          ]}
-        ],
-        didYouKnow: "Maps use ratios called scales. A scale of 1:50,000 means 1 cm on the map is 50,000 cm (500 m) in real life."
-      },
-      {
-        id: "area-perimeter", title: "Area and Perimeter",
-        summary: "Measuring the edges and the space inside shapes.",
-        sections: [
-          { heading: "Perimeter", body: [
-            "Perimeter is the total distance around the outside of a shape. For a rectangle, add all four sides together, or use the formula below."
-          ], formula: "Perimeter of a rectangle = 2 × (length + width)" },
-          { heading: "Area", body: [
-            "Area is the amount of space inside a shape, measured in square units such as cm² or m²."
-          ], formula: "Area of a rectangle = length × width" },
-          { heading: "Example", body: [
-            "A rectangle is 6 cm long and 4 cm wide. Its perimeter is 2 × (6 + 4) = 20 cm, and its area is 6 × 4 = 24 cm²."
-          ]}
-        ],
-        didYouKnow: "Two shapes can have the same area but very different perimeters. A 4 × 4 square and a 2 × 8 rectangle both have an area of 16."
-      }
-    ]
-  },
-  {
-    id: "english", name: "English", emoji: "📚",
-    description: "Grammar, writing and reading skills for better communication.",
-    articles: [
-      {
-        id: "parts-of-speech", title: "The Eight Parts of Speech",
-        summary: "The building blocks of every sentence.",
-        sections: [
-          { heading: "The eight parts", list: [
-            "Noun: names a person, place, thing or idea (dog, London, happiness).",
-            "Pronoun: replaces a noun (he, they, it).",
-            "Verb: shows an action or a state (run, is, think).",
-            "Adjective: describes a noun (bright, tall, friendly).",
-            "Adverb: describes a verb, adjective or another adverb (quickly, very, often).",
-            "Preposition: shows position or relationship (under, between, across).",
-            "Conjunction: joins words or clauses (and, but, because).",
-            "Interjection: shows strong feeling (wow, ouch, hooray)."
-          ]},
-          { heading: "Try it", body: [
-            "In the sentence 'The quick dog ran happily across the park,' 'quick' is an adjective, 'dog' is a noun, 'ran' is a verb, 'happily' is an adverb and 'across' is a preposition."
-          ]}
-        ],
-        didYouKnow: "Some words can be more than one part of speech. 'Light' can be a noun, a verb or an adjective depending on how it is used."
-      },
-      {
-        id: "writing-a-paragraph", title: "Writing a Strong Paragraph",
-        summary: "How to build a clear paragraph with a point and evidence.",
-        sections: [
-          { heading: "The basic structure", list: [
-            "Topic sentence: states the main idea of the paragraph.",
-            "Supporting sentences: give details, examples or evidence.",
-            "Concluding sentence: wraps up the point and links to the next paragraph."
-          ]},
-          { heading: "Example", body: [
-            "Topic: Reading every day is valuable. Support: Reading builds vocabulary and helps you understand new words in context. Conclusion: That is why even ten minutes of reading each day can make a big difference."
-          ]},
-          { heading: "Tips", list: [
-            "Keep one main idea in each paragraph.",
-            "Vary your sentence length to keep the reader interested.",
-            "Read your work aloud to check it sounds natural."
-          ]}
-        ],
-        didYouKnow: "Professional writers often rewrite a paragraph many times before they are happy with it."
-      }
-    ]
-  },
-  {
-    id: "history", name: "History", emoji: "🏛️",
-    description: "Stories from the past that shaped the world we live in.",
-    articles: [
-      {
-        id: "ancient-egypt", title: "Ancient Egypt",
-        summary: "A civilisation built along the River Nile.",
-        sections: [
-          { heading: "Life along the Nile", body: [
-            "Ancient Egypt grew up along the River Nile in North Africa, around 5,000 years ago. The river's yearly floods left rich soil that helped farmers grow crops such as wheat and barley."
-          ]},
-          { heading: "Pharaohs and society", body: [
-            "Egypt was ruled by kings called pharaohs, who were seen as links between the people and the gods. Scribes, farmers, builders and craftspeople all played important roles."
-          ]},
-          { heading: "Pyramids and tombs", body: [
-            "Pharaohs were buried in tombs and pyramids filled with goods for the afterlife. The Great Pyramid of Giza was built as a tomb for the pharaoh Khufu."
-          ]},
-          { heading: "Writing", body: [
-            "Egyptians used hieroglyphs, a writing system made of pictures and symbols. The Rosetta Stone helped scholars decode them in the 1800s."
-          ]}
-        ],
-        didYouKnow: "The Great Pyramid of Giza was the tallest human-made structure in the world for more than 3,800 years."
-      },
-      {
-        id: "industrial-revolution", title: "The Industrial Revolution",
-        summary: "How machines changed the way people lived and worked.",
-        sections: [
-          { heading: "What happened?", body: [
-            "Starting in Britain in the late 1700s, the Industrial Revolution saw people move from farm work to factory work. New machines, such as the steam engine and spinning machines, made goods faster and cheaper."
-          ]},
-          { heading: "Big changes", list: [
-            "Factories grew in towns and cities, and many people moved there to find work.",
-            "Railways and steamships made travel and trade much faster.",
-            "Living and working conditions were often harsh, which led to campaigns for better laws."
-          ]},
-          { heading: "Why it still matters", body: [
-            "Many of the technologies and city patterns we know today began during this period."
-          ]}
-        ],
-        didYouKnow: "Early steam engines were used to pump water out of coal mines, which allowed mining to go deeper."
-      }
-    ]
-  },
-  {
-    id: "geography", name: "Geography", emoji: "🌍",
-    description: "Our planet, its land, oceans, weather and people.",
-    articles: [
-      {
-        id: "continents-oceans", title: "Continents and Oceans",
-        summary: "The seven continents and five oceans of our world.",
-        sections: [
-          { heading: "The seven continents", list: [
-            "Africa", "Antarctica", "Asia", "Australia (Oceania)", "Europe", "North America", "South America"
-          ]},
-          { heading: "The five oceans", list: [
-            "Pacific: the largest and deepest ocean.",
-            "Atlantic: separates the Americas from Europe and Africa.",
-            "Indian: mostly south of Asia.",
-            "Southern: surrounds Antarctica.",
-            "Arctic: the smallest ocean, around the North Pole."
-          ]}
-        ],
-        didYouKnow: "Asia is the largest continent, and the Pacific Ocean is larger than all of Earth's land combined."
-      },
-      {
-        id: "earthquakes-plates", title: "Earthquakes and Tectonic Plates",
-        summary: "Why the ground sometimes shakes.",
-        sections: [
-          { heading: "The Earth's outer layer", body: [
-            "Earth's outer layer, the lithosphere, is broken into large pieces called tectonic plates. These plates float on hotter, softer rock beneath them and move very slowly, a few centimetres each year."
-          ]},
-          { heading: "What causes earthquakes?", body: [
-            "Earthquakes happen when plates push, pull or slide past each other and the rock suddenly releases stored energy. This energy travels through the ground as seismic waves."
-          ]},
-          { heading: "Where they happen", body: [
-            "Most earthquakes occur along plate boundaries, such as the Pacific Ring of Fire, an area around the Pacific Ocean known for frequent quakes and volcanoes."
-          ]}
-        ],
-        didYouKnow: "Scientists use seismometers to measure earthquakes, and they can detect shaking from far away across the world."
-      }
-    ]
-  }
-];
-
-// Flatten articles for search
-const allArticles = [];
-subjects.forEach(s => s.articles.forEach(a => allArticles.push({ ...a, subjectId: s.id, subjectName: s.name })));
-
-const nav = document.getElementById("nav");
-const main = document.getElementById("main");
+// Search only hides or shows articles. It does not create any content,
+// so every article's text is already in the page HTML.
 const searchInput = document.getElementById("search");
-
-function el(tag, attrs = {}, text) {
-  const node = document.createElement(tag);
-  Object.entries(attrs).forEach(([k, v]) => {
-    if (k === "class") node.className = v;
-    else node.setAttribute(k, v);
+const articles = document.querySelectorAll("article[data-search]");
+const noResults = document.getElementById("no-results");
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  articles.forEach(a => {
+    const match = !q || a.dataset.search.toLowerCase().includes(q);
+    a.hidden = !match;
+    if (match) shown++;
   });
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function buildNav() {
-  nav.innerHTML = "";
-  nav.appendChild(el("button", { class: "home-btn" }, "🏠 Home"));
-  nav.lastChild.addEventListener("click", showHome);
-  subjects.forEach(s => {
-    nav.appendChild(el("h2", {}, s.name));
-    s.articles.forEach(a => {
-      const btn = el("button", { "data-article": a.id }, a.title);
-      btn.addEventListener("click", () => showArticle(a.id));
-      nav.appendChild(btn);
-    });
-  });
-}
-
-function setActive(articleId) {
-  nav.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-  if (articleId) {
-    const btn = nav.querySelector(`[data-article="${articleId}"]`);
-    if (btn) btn.classList.add("active");
-  }
-}
-
-function showHome() {
-  setActive(null);
-  main.innerHTML = "";
-  const intro = el("div", { class: "home-intro" });
-  intro.appendChild(el("h2", {}, "Welcome to Learn Hub!"));
-  intro.appendChild(el("p", {}, "Pick a subject below, or use the search box to find a topic. Each article explains a big idea in simple steps, with examples and a fun fact."));
-  main.appendChild(intro);
-
-  const grid = el("div", { class: "grid" });
-  subjects.forEach(s => {
-    const card = el("div", { class: "subject-card" });
-    card.appendChild(el("div", { class: "emoji" }, s.emoji));
-    card.appendChild(el("h3", {}, s.name));
-    card.appendChild(el("p", {}, s.description + " (" + s.articles.length + " articles)"));
-    card.addEventListener("click", () => {
-      const first = s.articles[0];
-      showArticle(first.id);
-    });
-    grid.appendChild(card);
-  });
-  main.appendChild(grid);
-  window.scrollTo(0, 0);
-}
-
-function showArticle(articleId) {
-  const article = allArticles.find(a => a.id === articleId);
-  if (!article) return showHome();
-  setActive(articleId);
-  main.innerHTML = "";
-
-  const box = el("div", { class: "article" });
-  const crumb = el("div", { class: "crumb" });
-  const homeLink = el("a", {}, "Home");
-  homeLink.addEventListener("click", showHome);
-  crumb.appendChild(homeLink);
-  crumb.appendChild(document.createTextNode(" › " + article.subjectName + " › " + article.title));
-  box.appendChild(crumb);
-
-  box.appendChild(el("h1", {}, article.title));
-  box.appendChild(el("p", {}, article.summary));
-
-  article.sections.forEach(sec => {
-    box.appendChild(el("h2", {}, sec.heading));
-    (sec.body || []).forEach(p => box.appendChild(el("p", {}, p)));
-    if (sec.list) {
-      const ul = el("ul");
-      sec.list.forEach(item => ul.appendChild(el("li", {}, item)));
-      box.appendChild(ul);
-    }
-    if (sec.formula) box.appendChild(el("div", { class: "formula" }, sec.formula));
-  });
-
-  if (article.didYouKnow) {
-    const dyk = el("div", { class: "did-you-know" });
-    dyk.appendChild(el("strong", {}, "Did you know? "));
-    dyk.appendChild(document.createTextNode(article.didYouKnow));
-    box.appendChild(dyk);
-  }
-
-  main.appendChild(box);
-  window.scrollTo(0, 0);
-}
-
-function runSearch(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return showHome();
-  setActive(null);
-  main.innerHTML = "";
-  main.appendChild(el("h2", {}, "Results for \"" + query + "\""));
-  const list = el("div", { class: "result-list" });
-  const matches = allArticles.filter(a => {
-    const text = [a.title, a.summary, a.subjectName, ...a.sections.map(s =>
-      [s.heading, ...(s.body || []), ...(s.list || [])].join(" "))].join(" ").toLowerCase();
-    return text.includes(q);
-  });
-  if (matches.length === 0) {
-    list.appendChild(el("p", { class: "empty" }, "No articles found. Try a different word."));
-  } else {
-    matches.forEach(a => {
-      const item = el("div", { class: "result" });
-      item.appendChild(el("strong", {}, a.title));
-      item.appendChild(el("div", { class: "empty" }, a.subjectName + " · " + a.summary));
-      item.addEventListener("click", () => showArticle(a.id));
-      list.appendChild(item);
-    });
-  }
-  main.appendChild(list);
-}
-
-searchInput.addEventListener("input", e => runSearch(e.target.value));
-
-buildNav();
-showHome();
+  noResults.hidden = shown > 0;
+});
 </script>
 </body>
 </html>
