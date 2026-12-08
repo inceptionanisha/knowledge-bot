@@ -5,36 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Learn Hub - Knowledge Articles for Ages 10-15</title>
 <meta name="description" content="Easy-to-read knowledge articles on science, maths, English, history and geography for ages 10 to 15.">
-<style>
-  :root { --primary:#2f5fd0; --primary-dark:#1f3f8f; --accent:#ff9f1c; --bg:#f4f7ff; --card:#fff; --text:#1d2433; --muted:#5b6478; --border:#dfe5f3; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  .site-header { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-  .site-header h1 { margin:0; font-size:1.6rem; }
-  .site-header p { margin:4px 0 0; opacity:.9; }
-  #search { padding:10px 14px; border-radius:24px; border:none; width:min(320px,100%); font-size:1rem; }
-  .layout { display:grid; grid-template-columns:240px 1fr; min-height:calc(100vh - 100px); }
-  .site-nav { background:var(--card); border-right:1px solid var(--border); padding:16px; }
-  .site-nav h2 { font-size:.85rem; text-transform:uppercase; color:var(--muted); letter-spacing:.05em; margin:18px 0 8px; }
-  .site-nav h2:first-child { margin-top:0; }
-  .site-nav ul { list-style:none; padding:0; margin:0; }
-  .site-nav a { display:block; padding:8px 10px; border-radius:8px; color:var(--text); text-decoration:none; font-size:.95rem; }
-  .site-nav a:hover { background:var(--bg); }
-  .content { padding:24px; max-width:860px; width:100%; }
-  .intro { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:20px; }
-  .intro h2 { margin-top:0; }
-  article { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; margin-bottom:24px; }
-  article h2 { margin:0 0 4px; color:var(--primary-dark); font-size:1.6rem; }
-  .subject { margin:0 0 12px; color:var(--muted); font-size:.9rem; text-transform:uppercase; letter-spacing:.05em; }
-  article section h3 { margin:24px 0 8px; font-size:1.2rem; color:var(--primary); }
-  article ul { padding-left:22px; }
-  article li { margin-bottom:6px; }
-  pre.formula { background:var(--bg); border-radius:8px; padding:10px 14px; overflow-x:auto; font-size:.95rem; }
-  aside.did-you-know { background:#fff4e0; border-left:5px solid var(--accent); border-radius:8px; padding:12px 16px; margin-top:20px; }
-  .site-footer { text-align:center; color:var(--muted); font-size:.85rem; padding:16px; }
-  [hidden] { display:none !important; }
-  @media (max-width:720px) { .layout { grid-template-columns:1fr; } .site-nav { border-right:none; border-bottom:1px solid var(--border); } }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -43,345 +14,41 @@
     <h1>Learn Hub</h1>
     <p>Easy-to-read knowledge articles for ages 10 to 15</p>
   </div>
-  <label for="search" class="visually-hidden">Search articles</label>
-  <input type="search" id="search" placeholder="Search articles...">
 </header>
 
-<div class="layout">
-  <nav class="site-nav" aria-label="Articles">
+<main>
+  <section class="intro" style="max-width:960px;margin:24px auto 0;">
+    <h2>Welcome to Learn Hub</h2>
+    <p>Choose a subject below. Each subject page has its own articles explaining a big idea in simple steps, with examples and a fun fact.</p>
+  </section>
+
+  <nav class="subject-grid" aria-label="Subjects">
+    <a class="subject-card" href="science.html">
       <h2>Science</h2>
-      <ul>
-        <li><a href="#water-cycle">The Water Cycle</a></li>
-        <li><a href="#photosynthesis">Photosynthesis: How Plants Make Food</a></li>
-        <li><a href="#newtons-laws">Newton's Three Laws of Motion</a></li>
-      </ul>
+      <p>The water cycle, photosynthesis and Newton's laws of motion.</p>
+    </a>
+    <a class="subject-card" href="mathematics.html">
       <h2>Mathematics</h2>
-      <ul>
-        <li><a href="#fractions-decimals-percentages">Fractions, Decimals and Percentages</a></li>
-        <li><a href="#ratios">Understanding Ratios</a></li>
-        <li><a href="#area-perimeter">Area and Perimeter</a></li>
-      </ul>
+      <p>Fractions, decimals and percentages, ratios, and area and perimeter.</p>
+    </a>
+    <a class="subject-card" href="english.html">
       <h2>English</h2>
-      <ul>
-        <li><a href="#parts-of-speech">The Eight Parts of Speech</a></li>
-        <li><a href="#writing-a-paragraph">Writing a Strong Paragraph</a></li>
-      </ul>
+      <p>The eight parts of speech and writing a strong paragraph.</p>
+    </a>
+    <a class="subject-card" href="history.html">
       <h2>History</h2>
-      <ul>
-        <li><a href="#ancient-egypt">Ancient Egypt</a></li>
-        <li><a href="#industrial-revolution">The Industrial Revolution</a></li>
-      </ul>
+      <p>Ancient Egypt and the Industrial Revolution.</p>
+    </a>
+    <a class="subject-card" href="geography.html">
       <h2>Geography</h2>
-      <ul>
-        <li><a href="#continents-oceans">Continents and Oceans</a></li>
-        <li><a href="#earthquakes-plates">Earthquakes and Tectonic Plates</a></li>
-      </ul>
+      <p>Continents and oceans, and earthquakes and tectonic plates.</p>
+    </a>
   </nav>
-
-  <main class="content" id="content">
-    <section class="intro" aria-labelledby="welcome">
-      <h2 id="welcome">Welcome to Learn Hub</h2>
-      <p>Choose a topic from the menu or use the search box. Each article explains a big idea in simple steps, with examples and a fun fact.</p>
-    </section>
-
-    <article id="water-cycle" data-search="The Water Cycle How water moves around our planet again and again. Science">
-      <h2>The Water Cycle</h2>
-      <p class="subject">Science</p>
-      <p>How water moves around our planet again and again.</p>
-      <section>
-        <h3>What is the water cycle?</h3>
-        <p>The water cycle is the continuous movement of water between the Earth's surface, the air, and underground. Water does not get used up. The same water has been cycling for billions of years.</p>
-      </section>
-      <section>
-        <h3>The four main stages</h3>
-        <ul>
-          <li>Evaporation: The Sun heats water in oceans, lakes and rivers, turning it into water vapour that rises into the air.</li>
-          <li>Condensation: As the vapour rises and cools, it turns back into tiny droplets that form clouds.</li>
-          <li>Precipitation: When droplets join together and become heavy, they fall as rain, snow, sleet or hail.</li>
-          <li>Collection: Water gathers in oceans, lakes, rivers and underground, and the cycle begins again.</li>
-        </ul>
-      </section>
-      <section>
-        <h3>Plants help too</h3>
-        <p>Plants release water vapour from their leaves through a process called transpiration. This adds moisture to the air.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Most of the water on Earth is in the oceans, and only a tiny fraction is fresh water we can drink.</aside>
-    </article>
-
-    <article id="photosynthesis" data-search="Photosynthesis: How Plants Make Food How plants use sunlight to make their own food. Science">
-      <h2>Photosynthesis: How Plants Make Food</h2>
-      <p class="subject">Science</p>
-      <p>How plants use sunlight to make their own food.</p>
-      <section>
-        <h3>The big idea</h3>
-        <p>Plants are like tiny food factories. They use sunlight, water and carbon dioxide to make glucose, a type of sugar they use for energy, and they release oxygen as a by-product.</p>
-      </section>
-      <section>
-        <h3>Where it happens</h3>
-        <p>Photosynthesis takes place mainly in the leaves, inside structures called chloroplasts. Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight.</p>
-      </section>
-      <section>
-        <h3>The overall equation</h3>
-        <pre class="formula"><code>6 CO₂ + 6 H₂O + light energy → C₆H₁₂O₆ + 6 O₂</code></pre>
-      </section>
-      <section>
-        <h3>Why it matters</h3>
-        <p>Almost all life on Earth depends on photosynthesis. It provides the oxygen we breathe and the food that starts most food chains.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Without photosynthesis, Earth would not have the oxygen-rich atmosphere that humans and animals need.</aside>
-    </article>
-
-    <article id="newtons-laws" data-search="Newton's Three Laws of Motion Three simple rules that explain how things move. Science">
-      <h2>Newton's Three Laws of Motion</h2>
-      <p class="subject">Science</p>
-      <p>Three simple rules that explain how things move.</p>
-      <section>
-        <h3>First law: inertia</h3>
-        <p>An object stays still, or keeps moving at the same speed in a straight line, unless a force acts on it. This tendency to resist change is called inertia.</p>
-      </section>
-      <section>
-        <h3>Second law: force and acceleration</h3>
-        <p>The bigger the force on an object, the more it accelerates. The heavier the object, the less it accelerates for the same force.</p>
-      </section>
-      <section>
-        <h3>Third law: action and reaction</h3>
-        <p>For every action there is an equal and opposite reaction. When you push against a wall, the wall pushes back on you with the same force.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Rockets work because of the third law. They push gas downwards, and the gas pushes the rocket upwards.</aside>
-    </article>
-
-    <article id="fractions-decimals-percentages" data-search="Fractions, Decimals and Percentages Three ways of writing the same part of a whole. Mathematics">
-      <h2>Fractions, Decimals and Percentages</h2>
-      <p class="subject">Mathematics</p>
-      <p>Three ways of writing the same part of a whole.</p>
-      <section>
-        <h3>They are all connected</h3>
-        <p>A fraction, a decimal and a percentage can all describe the same amount. For example, one half, 0.5 and 50% are equal.</p>
-      </section>
-      <section>
-        <h3>Converting between them</h3>
-        <ul>
-          <li>Fraction to decimal: divide the top number by the bottom number. For example, 3 ÷ 4 = 0.75.</li>
-          <li>Decimal to percentage: multiply by 100. For example, 0.75 × 100 = 75%.</li>
-          <li>Percentage to fraction: write it over 100 and simplify. For example, 75% = 75/100 = 3/4.</li>
-        </ul>
-      </section>
-      <section>
-        <h3>Example</h3>
-        <p>A class has 20 students and 15 of them like football. The fraction is 15/20, which simplifies to 3/4. As a percentage, that is 75%.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> The word 'percent' comes from the Latin 'per centum', which means 'out of one hundred'.</aside>
-    </article>
-
-    <article id="ratios" data-search="Understanding Ratios How to compare two or more quantities. Mathematics">
-      <h2>Understanding Ratios</h2>
-      <p class="subject">Mathematics</p>
-      <p>How to compare two or more quantities.</p>
-      <section>
-        <h3>What is a ratio?</h3>
-        <p>A ratio compares quantities. If a recipe uses 2 cups of flour and 1 cup of sugar, the ratio of flour to sugar is 2:1.</p>
-      </section>
-      <section>
-        <h3>Simplifying ratios</h3>
-        <p>Just like fractions, ratios can be simplified. The ratio 10:15 can be divided by 5 to give 2:3.</p>
-      </section>
-      <section>
-        <h3>Using ratios to share</h3>
-        <p>To share 30 sweets in the ratio 2:3, add the parts (2 + 3 = 5). Each part is 30 ÷ 5 = 6. So one person gets 12 sweets and the other gets 18.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Maps use ratios called scales. A scale of 1:50,000 means 1 cm on the map is 50,000 cm (500 m) in real life.</aside>
-    </article>
-
-    <article id="area-perimeter" data-search="Area and Perimeter Measuring the edges and the space inside shapes. Mathematics">
-      <h2>Area and Perimeter</h2>
-      <p class="subject">Mathematics</p>
-      <p>Measuring the edges and the space inside shapes.</p>
-      <section>
-        <h3>Perimeter</h3>
-        <p>Perimeter is the total distance around the outside of a shape. For a rectangle, add all four sides together, or use the formula below.</p>
-        <pre class="formula"><code>Perimeter of a rectangle = 2 × (length + width)</code></pre>
-      </section>
-      <section>
-        <h3>Area</h3>
-        <p>Area is the amount of space inside a shape, measured in square units such as cm² or m².</p>
-        <pre class="formula"><code>Area of a rectangle = length × width</code></pre>
-      </section>
-      <section>
-        <h3>Example</h3>
-        <p>A rectangle is 6 cm long and 4 cm wide. Its perimeter is 2 × (6 + 4) = 20 cm, and its area is 6 × 4 = 24 cm².</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Two shapes can have the same area but very different perimeters. A 4 × 4 square and a 2 × 8 rectangle both have an area of 16.</aside>
-    </article>
-
-    <article id="parts-of-speech" data-search="The Eight Parts of Speech The building blocks of every sentence. English">
-      <h2>The Eight Parts of Speech</h2>
-      <p class="subject">English</p>
-      <p>The building blocks of every sentence.</p>
-      <section>
-        <h3>The eight parts</h3>
-        <ul>
-          <li>Noun: names a person, place, thing or idea (dog, London, happiness).</li>
-          <li>Pronoun: replaces a noun (he, they, it).</li>
-          <li>Verb: shows an action or a state (run, is, think).</li>
-          <li>Adjective: describes a noun (bright, tall, friendly).</li>
-          <li>Adverb: describes a verb, adjective or another adverb (quickly, very, often).</li>
-          <li>Preposition: shows position or relationship (under, between, across).</li>
-          <li>Conjunction: joins words or clauses (and, but, because).</li>
-          <li>Interjection: shows strong feeling (wow, ouch, hooray).</li>
-        </ul>
-      </section>
-      <section>
-        <h3>Try it</h3>
-        <p>In the sentence 'The quick dog ran happily across the park,' 'quick' is an adjective, 'dog' is a noun, 'ran' is a verb, 'happily' is an adverb and 'across' is a preposition.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Some words can be more than one part of speech. 'Light' can be a noun, a verb or an adjective depending on how it is used.</aside>
-    </article>
-
-    <article id="writing-a-paragraph" data-search="Writing a Strong Paragraph How to build a clear paragraph with a point and evidence. English">
-      <h2>Writing a Strong Paragraph</h2>
-      <p class="subject">English</p>
-      <p>How to build a clear paragraph with a point and evidence.</p>
-      <section>
-        <h3>The basic structure</h3>
-        <ul>
-          <li>Topic sentence: states the main idea of the paragraph.</li>
-          <li>Supporting sentences: give details, examples or evidence.</li>
-          <li>Concluding sentence: wraps up the point and links to the next paragraph.</li>
-        </ul>
-      </section>
-      <section>
-        <h3>Example</h3>
-        <p>Topic: Reading every day is valuable. Support: Reading builds vocabulary and helps you understand new words in context. Conclusion: That is why even ten minutes of reading each day can make a big difference.</p>
-      </section>
-      <section>
-        <h3>Tips</h3>
-        <ul>
-          <li>Keep one main idea in each paragraph.</li>
-          <li>Vary your sentence length to keep the reader interested.</li>
-          <li>Read your work aloud to check it sounds natural.</li>
-        </ul>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Professional writers often rewrite a paragraph many times before they are happy with it.</aside>
-    </article>
-
-    <article id="ancient-egypt" data-search="Ancient Egypt A civilisation built along the River Nile. History">
-      <h2>Ancient Egypt</h2>
-      <p class="subject">History</p>
-      <p>A civilisation built along the River Nile.</p>
-      <section>
-        <h3>Life along the Nile</h3>
-        <p>Ancient Egypt grew up along the River Nile in North Africa, around 5,000 years ago. The river's yearly floods left rich soil that helped farmers grow crops such as wheat and barley.</p>
-      </section>
-      <section>
-        <h3>Pharaohs and society</h3>
-        <p>Egypt was ruled by kings called pharaohs, who were seen as links between the people and the gods. Scribes, farmers, builders and craftspeople all played important roles.</p>
-      </section>
-      <section>
-        <h3>Pyramids and tombs</h3>
-        <p>Pharaohs were buried in tombs and pyramids filled with goods for the afterlife. The Great Pyramid of Giza was built as a tomb for the pharaoh Khufu.</p>
-      </section>
-      <section>
-        <h3>Writing</h3>
-        <p>Egyptians used hieroglyphs, a writing system made of pictures and symbols. The Rosetta Stone helped scholars decode them in the 1800s.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> The Great Pyramid of Giza was the tallest human-made structure in the world for more than 3,800 years.</aside>
-    </article>
-
-    <article id="industrial-revolution" data-search="The Industrial Revolution How machines changed the way people lived and worked. History">
-      <h2>The Industrial Revolution</h2>
-      <p class="subject">History</p>
-      <p>How machines changed the way people lived and worked.</p>
-      <section>
-        <h3>What happened?</h3>
-        <p>Starting in Britain in the late 1700s, the Industrial Revolution saw people move from farm work to factory work. New machines, such as the steam engine and spinning machines, made goods faster and cheaper.</p>
-      </section>
-      <section>
-        <h3>Big changes</h3>
-        <ul>
-          <li>Factories grew in towns and cities, and many people moved there to find work.</li>
-          <li>Railways and steamships made travel and trade much faster.</li>
-          <li>Living and working conditions were often harsh, which led to campaigns for better laws.</li>
-        </ul>
-      </section>
-      <section>
-        <h3>Why it still matters</h3>
-        <p>Many of the technologies and city patterns we know today began during this period.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Early steam engines were used to pump water out of coal mines, which allowed mining to go deeper.</aside>
-    </article>
-
-    <article id="continents-oceans" data-search="Continents and Oceans The seven continents and five oceans of our world. Geography">
-      <h2>Continents and Oceans</h2>
-      <p class="subject">Geography</p>
-      <p>The seven continents and five oceans of our world.</p>
-      <section>
-        <h3>The seven continents</h3>
-        <ul>
-          <li>Africa</li>
-          <li>Antarctica</li>
-          <li>Asia</li>
-          <li>Australia (Oceania)</li>
-          <li>Europe</li>
-          <li>North America</li>
-          <li>South America</li>
-        </ul>
-      </section>
-      <section>
-        <h3>The five oceans</h3>
-        <ul>
-          <li>Pacific: the largest and deepest ocean.</li>
-          <li>Atlantic: separates the Americas from Europe and Africa.</li>
-          <li>Indian: mostly south of Asia.</li>
-          <li>Southern: surrounds Antarctica.</li>
-          <li>Arctic: the smallest ocean, around the North Pole.</li>
-        </ul>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Asia is the largest continent, and the Pacific Ocean is larger than all of Earth's land combined.</aside>
-    </article>
-
-    <article id="earthquakes-plates" data-search="Earthquakes and Tectonic Plates Why the ground sometimes shakes. Geography">
-      <h2>Earthquakes and Tectonic Plates</h2>
-      <p class="subject">Geography</p>
-      <p>Why the ground sometimes shakes.</p>
-      <section>
-        <h3>The Earth's outer layer</h3>
-        <p>Earth's outer layer, the lithosphere, is broken into large pieces called tectonic plates. These plates float on hotter, softer rock beneath them and move very slowly, a few centimetres each year.</p>
-      </section>
-      <section>
-        <h3>What causes earthquakes?</h3>
-        <p>Earthquakes happen when plates push, pull or slide past each other and the rock suddenly releases stored energy. This energy travels through the ground as seismic waves.</p>
-      </section>
-      <section>
-        <h3>Where they happen</h3>
-        <p>Most earthquakes occur along plate boundaries, such as the Pacific Ring of Fire, an area around the Pacific Ocean known for frequent quakes and volcanoes.</p>
-      </section>
-      <aside class="did-you-know"><strong>Did you know?</strong> Scientists use seismometers to measure earthquakes, and they can detect shaking from far away across the world.</aside>
-    </article>
-
-    <p id="no-results" hidden>No articles found. Try a different word.</p>
-  </main>
-</div>
+</main>
 
 <footer class="site-footer">
   <p>Learn Hub &middot; Keep exploring and keep asking questions!</p>
 </footer>
 
-<script>
-// Search only hides or shows articles. It does not create any content,
-// so every article's text is already in the page HTML.
-const searchInput = document.getElementById("search");
-const articles = document.querySelectorAll("article[data-search]");
-const noResults = document.getElementById("no-results");
-searchInput.addEventListener("input", () => {
-  const q = searchInput.value.trim().toLowerCase();
-  let shown = 0;
-  articles.forEach(a => {
-    const match = !q || a.dataset.search.toLowerCase().includes(q);
-    a.hidden = !match;
-    if (match) shown++;
-  });
-  noResults.hidden = shown > 0;
-});
-</script>
 </body>
 </html>

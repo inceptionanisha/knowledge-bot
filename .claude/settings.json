@@ -1,7 +1,7 @@
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://tr-developer-ai-gateway.int.thomsonreuters.com",
-    "ANTHROPIC_AUTH_TOKEN": "dt-6128661-qE0qL7FfVEn2iuNTqE7Pxwfr0kbT",
+    "ANTHROPIC_AUTH_TOKEN": "dt-6128661-qE0quRADj0K7gK126pLzVOnypoZj",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
     "ANTHROPIC_MODEL": "claude-sonnet-5",
     "MCP_TIMEOUT": "60000"
